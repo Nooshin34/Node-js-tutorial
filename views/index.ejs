@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head') %>
+
+<body>
+  <header>
+    <h1><%= name %></h1>
+    <%- include('partials/nav') %>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Welcome</h2>
+      <p>
+        This is a simple sample HTML page. It includes basic structure,
+        styling, and a button.
+      </p>
+      <button onclick="alert('Hello from JavaScript!')">Click Me</button>
+    </div>
+
+    <div class="blogs content">
+        <h2>All Blogs</h2>
+
+        <% if (blogs.length > 0) { %>
+            <% blogs.forEach(blog => { %>
+            <div class="blog">
+                <h3 class="title"><%= blog.title %></h3>
+                <p class="snippet"><%= blog.snippet %></p>
+            </div>
+            <% }) %>
+        <% } else { %>
+            <p>There are no blogs to display...</p>
+        <% } %>
+    </div>
+
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
